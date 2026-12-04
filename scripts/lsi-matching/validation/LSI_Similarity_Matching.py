@@ -15,14 +15,13 @@ def preprocess(text):
     return tokens
 
 # Define the paths to your files
+# Candidate pool used in the thesis: BART, BRIO, DistilBART, gold reference and PEGASUS.
 file_paths = [
     '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/BART.txt',
     '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/BRIO-Uncased.txt',
     '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/DISTILBART.txt',
     '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/Gold-Dataset.txt',
     '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/PEGASUS.txt',
-    '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/PROPHETNET-Uncased.txt',
-    '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/T5.txt',
     '/home/abhishek/Objective-1/Training set summaries/CNNDM Validation Set/Multiple Reference Summaries/Query.txt'
 ]
 

@@ -52,6 +52,31 @@ Other files:
 - `screen-helpers/`: helpers for running jobs inside `screen` sessions.
 - `unpack_data.py`: restores the compressed data files.
 
+## `fine-tune/`
+
+GPT fine-tuning experiments, kept as found.
+
+- `fine-tune1/`: data preparation (`gpt-format.py`, `split.py`, `testdata.py`,
+  `removeidandreference.py`), train/validation JSONL files, and `New/` with a later
+  run's dataset, formatted test set and fine-tuned model results.
+- `fine-tune2/`: `GPT-format.py`, `split.py`, train/validation/test JSONL and outputs;
+  `SummEvalExended/` holds scripts that extend SummEval with CNN/DM articles
+  (`articles.py`, `articles2.py`, `addabstract.py`) and a copy of the original
+  CNN/DM test set (`cnndm-test-set-original/`).
+
+## `other-experiments/`
+
+- `evaluation-metric/`: evaluation-metric experiments. `Scripts/` (`Article-System.py`,
+  `System-Reference.py`, `Merger.py`, `Json to Jsonl converter.py`) and their
+  JSON/JSONL inputs and outputs (`Eval-1`–`Eval-3`, merged and scored files).
+- `bert-roberta/`: `BERT.py`, `roberta.py`, `pred.py` with `train_xl.jsonl` and `dev.jsonl`.
+
+## `third-party/simcls-pytorch/`
+
+A copy of the open-source SimCLS PyTorch implementation (MIT licence, see its
+`LICENSE`), used for the SimCLS outputs in `cnndm-summaries/train/pending/`.
+`SIMCLSSum.py` is the added script that generated them.
+
 ## XSum
 
 No XSum summaries were found on the source machine; only `Bartxsum.py` is included.

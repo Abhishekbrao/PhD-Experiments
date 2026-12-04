@@ -79,7 +79,9 @@ A copy of the open-source SimCLS PyTorch implementation (MIT licence, see its
 
 ## XSum
 
-No XSum summaries were found on the source machine; only `Bartxsum.py` is included.
+`xsum-summaries/test/` holds the XSum test-set files: the source articles (`Query.source`),
+the gold summaries (`Gold-Dataset.target`) and the summaries of BART, BRIO, DistilBART, PEGASUS,
+ProphetNet and T5 (`*-test.txt`), plus `SystemGenerated-BART.txt`. `Bartxsum.py` is also included.
 
 ## Data licence
 

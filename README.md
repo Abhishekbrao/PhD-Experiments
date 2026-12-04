@@ -1,0 +1,62 @@
+# PhD Experiments: CNN/DailyMail system summaries
+
+System-generated summaries of the CNN/DailyMail (non-anonymized) dataset from several
+pre-trained abstractive summarizers, with the gold references and source articles,
+plus the scripts used to generate and match them.
+
+Every file in a split is line-aligned: line *i* of each summary file, the gold file and
+the source (`Query*.source`) file refers to the same article.
+
+## After cloning
+
+Large files are gzip-compressed (and the training articles split into parts) to stay
+under GitHub's 100 MB file limit. To restore the original files, run:
+
+```bash
+python3 scripts/unpack_data.py
+```
+
+## `cnndm-summaries/`
+
+| Split | Articles | Folder |
+|---|---|---|
+| Test | 11,490 | `test/` |
+| Validation | 13,368 | `validation/` |
+| Training | 287,227 | `train/` |
+
+| Model | Test | Validation | Training |
+|---|---|---|---|
+| BART (`facebook/bart-large-cnn`) | `BART-test.txt` | `BART.txt` | `BART.txt.gz` |
+| BRIO | `Brio-test.txt` | `BRIO.txt` | `BRIO-Uncased.txt.gz` |
+| DistilBART (`sshleifer/distilbart-cnn-12-6`) | `DistilBart-test.txt` | `DISTILBART.txt` | `DISTILBART.txt.gz` |
+| PEGASUS (`google/pegasus-cnn_dailymail`) | `Pegasus-test.txt` | `PEGASUS.txt` | `PEGASUS.txt.gz` |
+| ProphetNet | `Prophetnet-test.txt` | `PROPHETNET-Uncased.txt` | `PROPHETNET-Uncased.txt.gz` |
+| T5 | `T5-Test.txt` | `T5.txt` | `T5.txt.gz` |
+| Gold reference | `Gold-Dataset.target` | `Gold-Dataset.target` | `Gold-Dataset.txt.gz` |
+| Source articles | `Query.source` | `Query-Validation.source.gz` | `Query-Training.source.gz.part00`–`04` |
+
+Other files:
+
+- `test/SystemGenerated-BART.txt`: an additional BART system output on the test set.
+- `validation/Query.source`: a second validation source file, kept as found.
+- `train/pending/`: RoBERTa (`Roberta.txt.gz`) and SimCLS (`SimCLS.txt`) outputs on the training set.
+
+## `scripts/`
+
+- `generation/`: `BART.py`, `DistilBart.py`, `PEGASUS.py`, `BRIOSum.py` (+ `BRIOSum_v2.py`),
+  and `Bartxsum.py` (runs `facebook/bart-large-xsum` on the CNN/DM training articles).
+  Paths inside point to the original GPU server (`/home/...`); edit them before re-running.
+- `lsi-matching/`: LSI similarity matching between system summaries and references
+  (training and validation, single and multi-reference variants).
+- `evaluation/Eval.py`: ROUGE evaluation commands (Stanford PTBTokenizer + files2rouge).
+- `screen-helpers/`: helpers for running jobs inside `screen` sessions.
+- `unpack_data.py`: restores the compressed data files.
+
+## XSum
+
+No XSum summaries were found on the source machine; only `Bartxsum.py` is included.
+
+## Data licence
+
+The source articles and gold summaries come from the CNN/DailyMail dataset and remain
+under their original terms. Keep this repository private unless redistribution is permitted.

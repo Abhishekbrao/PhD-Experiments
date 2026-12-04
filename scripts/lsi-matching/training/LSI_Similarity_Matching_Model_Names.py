@@ -15,14 +15,13 @@ def preprocess(text):
     return tokens
 
 # Define the paths to your files
+# Candidate pool used in the thesis: BART, BRIO, DistilBART, gold reference and PEGASUS.
 file_paths = [
     '/home/abhishek/Objective-1/Training set summaries/BART.txt',
     '/home/abhishek/Objective-1/Training set summaries/BRIO-Uncased.txt',
     '/home/abhishek/Objective-1/Training set summaries/DISTILBART.txt',
     '/home/abhishek/Objective-1/Training set summaries/Gold-Dataset.txt',
     '/home/abhishek/Objective-1/Training set summaries/PEGASUS.txt',
-    '/home/abhishek/Objective-1/Training set summaries/PROPHETNET-Uncased.txt',
-    '/home/abhishek/Objective-1/Training set summaries/T5.txt',
     '/home/abhishek/Objective-1/Training set summaries/Query.txt'
 ]
 
@@ -77,10 +76,4 @@ for i in range(0, 287228):
     elif max_index==4:
         print("PEGASUS")
         f.write("PEGASUS"+"\n")
-    elif max_index==5:
-        print("PROPHETNET")
-        f.write("PROPHETNET"+"\n")
-    elif max_index==6:
-        print("T5")
-        f.write("T5"+"\n")
    # f.write(most_similar_document+"\n")

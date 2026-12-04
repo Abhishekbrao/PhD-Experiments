@@ -48,6 +48,9 @@ Other files:
   Paths inside point to the original GPU server (`/home/...`); edit them before re-running.
 - `lsi-matching/`: LSI similarity matching between system summaries and references
   (training and validation, single and multi-reference variants).
+  The candidate pool used in the thesis is BART, BRIO, DistilBART, PEGASUS and the gold
+  reference. The ProphetNet and T5 summaries are provided for completeness but are not part
+  of this pool.
 - `evaluation/Eval.py`: ROUGE evaluation commands (Stanford PTBTokenizer + files2rouge).
 - `screen-helpers/`: helpers for running jobs inside `screen` sessions.
 - `unpack_data.py`: restores the compressed data files.
